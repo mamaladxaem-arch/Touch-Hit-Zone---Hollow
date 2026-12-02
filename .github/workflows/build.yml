@@ -1,0 +1,25 @@
+name: build
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.6.0
+      - name: Unzip and build
+        run: |
+          unzip -q touch-hit-zone-hollow.zip
+          cd touch-hit-zone-hollow
+          gradle build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: touch-hit-zone-hollow-mod
+          path: touch-hit-zone-hollow/build/libs/touch_hit_zone_hollow-1.0.0.jar
